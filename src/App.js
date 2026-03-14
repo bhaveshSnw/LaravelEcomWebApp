@@ -121,6 +121,7 @@ function Hero() {
   const deletingRef = useRef(false);
 
   useEffect(() => {
+    const roles = ['Software Developer', 'Full Stack Engineer', 'Backend Specialist', 'IoT Systems Builder'];
     const tick = () => {
       const current = roles[roleRef.current];
       if (!deletingRef.current) {
@@ -143,8 +144,8 @@ function Hero() {
     };
     const t = setTimeout(tick, 500);
     return () => clearTimeout(t);
-  }, []);
-
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  
   return (
     <section id="about" className="hero">
       <div className="hero-bg">
